@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Charan Birthday AI 🎉</title>
+
+<style>
+body {
+    margin:0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(180deg, #0f2027, #203a43, #2c5364);
+    color:white;
+    overflow:hidden;
+}
+
+/* Screen */
+.screen {
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+/* Title */
+.title {
+    font-size:2.7em;
+    font-weight:bold;
+}
+
+.name {
+    font-size:2em;
+    color:#00f7ff;
+    margin-top:10px;
+    text-shadow:0 0 20px #00f7ff;
+}
+
+/* Message */
+.msg {
+    margin-top:20px;
+    font-size:1.2em;
+    max-width:320px;
+    line-height:1.5;
+    opacity:0;
+    animation: fadeIn 2s 1s forwards;
+}
+
+/* Button */
+.btn {
+    margin-top:30px;
+    padding:15px 30px;
+    border-radius:30px;
+    border:none;
+    background:#00f7ff;
+    color:black;
+    font-size:1.1em;
+    cursor:pointer;
+    box-shadow:0 0 20px #00f7ff;
+    transition:0.3s;
+}
+
+.btn:hover {
+    transform:scale(1.1);
+}
+
+/* Floating particles */
+.particle {
+    position:absolute;
+    font-size:14px;
+    animation: floatUp 5s linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform:translateY(100vh); opacity:1; }
+    100% { transform:translateY(-10vh); opacity:0; }
+}
+
+/* Fade */
+@keyframes fadeIn {
+    from {opacity:0; transform:translateY(20px);}
+    to {opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="screen">
+    <div class="title">🎂 Happy Birthday 🎂</div>
+    <div class="name">Charan 🔥</div>
+
+    <div class="msg" id="msg">
+        Initializing AI Birthday System...
+    </div>
+
+    <button class="btn" onclick="startAI()">Start Surprise C</button>
+</div>
+
+<script>
+// Floating particles
+setInterval(() => {
+    let p = document.createElement("div");
+    p.className = "particle";
+    p.innerHTML = "✨";
+    p.style.left = Math.random()*100 + "vw";
+    document.body.appendChild(p);
+
+    setTimeout(()=>p.remove(),5000);
+}, 300);
+
+// AI Voice Function
+function speak(text){
+    let speech = new SpeechSynthesisUtterance(text);
+    speech.rate = 0.9;
+    speech.pitch = 1;
+    speech.lang = "en-US";
+    window.speechSynthesis.speak(speech);
+}
+
+// Start AI Surprise
+function startAI(){
+
+    document.getElementById("msg").innerHTML =
+    "C AI Activated... Preparing Message...";
+
+    setTimeout(()=>{
+        speak("Hello Charan. Initializing birthday protocol.");
+    },500);
+
+    setTimeout(()=>{
+        document.getElementById("msg").innerHTML =
+        "Scanning personality... 100% LEGEND detected 🔥";
+        speak("Scanning personality. One hundred percent legend detected.");
+    },4000);
+
+    setTimeout(()=>{
+        document.getElementById("msg").innerHTML =
+        "Deploying birthday wishes 🚀";
+        speak("Deploying birthday wishes.");
+    },8000);
+
+    setTimeout(()=>{
+        document.getElementById("msg").innerHTML =
+        "🔥 Happy Birthday Charan 🔥<br>You are built different 💯<br>Stay unstoppable 🚀👑";
+        speak("Happy Birthday Charan. You are built different. Stay unstoppable.");
+    },12000);
+
+    // celebration particles
+    for(let i=0;i<100;i++){
+        let p=document.createElement("div");
+        p.className="particle";
+        p.innerHTML="🎉";
+        p.style.left=Math.random()*100+"vw";
+        document.body.appendChild(p);
+
+        setTimeout(()=>p.remove(),5000);
+    }
+}
+</script>
+
+</body>
+</html>
